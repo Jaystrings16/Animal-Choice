@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { PageHeader } from '@/components/page-header';
 import { AddPetForm } from '@/components/pets/add-pet-form';
 import { PetCard } from '@/components/pets/pet-card';
@@ -9,17 +9,17 @@ import { TreatmentLogList } from '@/components/pets/treatment-log-list';
 import { AddTreatmentRecordForm } from '@/components/pets/add-treatment-record-form';
 import { PetImageUpload } from '@/components/pets/pet-image-upload';
 import { PetImageGallery } from '@/components/pets/pet-image-gallery';
-import { UpdatePetHealthForm } from '@/components/pets/update-pet-health-form'; // Added import
+import { UpdatePetHealthForm } from '@/components/pets/update-pet-health-form';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
+import { Input } from '@/components/ui/input'; // Added Input import
 import { mockPets, mockHealthRecords } from '@/lib/mock-data';
 import type { Pet, HealthRecord } from '@/types';
-import { PawPrint, ChevronLeft, Edit3, Trash2, Camera, ListChecks } from 'lucide-react';
+import { PawPrint, ChevronLeft, Edit3, Trash2, Camera, ListChecks, Search } from 'lucide-react'; // Added Search import
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from '@/components/ui/alert-dialog';
 import { useToast } from '@/hooks/use-toast';
 
-// Mock image type for gallery
 interface PetGalleryImage {
   id: string;
   url: string;
@@ -30,8 +30,9 @@ export default function PetsPage() {
   const [pets, setPets] = useState<Pet[]>([]);
   const [healthRecords, setHealthRecords] = useState<HealthRecord[]>([]);
   const [selectedPet, setSelectedPet] = useState<Pet | null>(null);
-  const [editingPet, setEditingPet] = useState<Pet | null>(null); // State for the pet being edited
-  const [petImages, setPetImages] = useState<Record<string, PetGalleryImage[]>>({}); // Pet ID -> images array
+  const [editingPet, setEditingPet] = useState<Pet | null>(null);
+  const [petImages, setPetImages] = useState<Record<string, PetGalleryImage[]>>({});
+  const [searchTerm, setSearchTerm] = useState(''); // Added searchTerm state
   const { toast } = useToast();
 
   useEffect(() => {
@@ -84,13 +85,19 @@ export default function PetsPage() {
   const handlePetUpdated = (updatedPet: Pet) => {
     setPets(prevPets => prevPets.map(p => (p.id === updatedPet.id ? updatedPet : p)));
     if (selectedPet?.id === updatedPet.id) {
-      setSelectedPet(updatedPet); // Update selectedPet if it was the one being edited
+      setSelectedPet(updatedPet);
     }
-    setEditingPet(null); // Close the dialog
-    // Toast is handled within UpdatePetHealthForm
+    setEditingPet(null); 
   };
 
-  if (selectedPet && !editingPet) { // Ensure editingPet dialog isn't also trying to show
+  const filteredPets = useMemo(() => {
+    if (!searchTerm) return pets;
+    return pets.filter(pet =>
+      pet.name.toLowerCase().includes(searchTerm.toLowerCase())
+    );
+  }, [pets, searchTerm]);
+
+  if (selectedPet && !editingPet) {
     const petSpecificRecords = healthRecords.filter(hr => hr.petId === selectedPet.id);
     const currentPetImages = petImages[selectedPet.id] || [];
 
@@ -164,39 +171,65 @@ export default function PetsPage() {
 
   return (
     <div className="container mx-auto">
-      <PageHeader title="My Pets" description="Manage all your beloved pets in one place." actions={<AddPetForm onPetAdded={handlePetAdded} />} />
-      {pets.length > 0 ? (
+      <PageHeader 
+        title="My Pets" 
+        description="Manage all your beloved pets in one place." 
+        actions={
+          <div className="flex gap-2 items-center">
+            <div className="relative">
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+              <Input
+                type="search"
+                placeholder="Search by name..."
+                className="w-full pl-9"
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+              />
+            </div>
+            <AddPetForm onPetAdded={handlePetAdded} />
+          </div>
+        } 
+      />
+      {filteredPets.length > 0 ? (
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          {pets.map((pet) => (
+          {filteredPets.map((pet) => (
             <PetCard 
               key={pet.id} 
               pet={pet} 
               onSelectPet={setSelectedPet}
-              onEditPet={setEditingPet} // Updated to use setEditingPet
-              onDeletePet={(petId) => {
+              onEditPet={setEditingPet}
+              onDeletePet={(petId) => { // Simple confirm, consider AlertDialog for consistency
                 const petToDelete = pets.find(p => p.id === petId);
                 if (petToDelete) {
-                  if(confirm(`Are you sure you want to delete ${petToDelete.name}?`)) { // Consider replacing confirm with AlertDialog for consistency
-                    handleDeletePet(petId);
-                  }
+                   // Using AlertDialog directly from PetCard might be complex due to state management
+                   // For simplicity here, keeping confirm, or trigger a top-level dialog.
+                   // AlertDialogTrigger and content are now inside PetCard for individual confirmation.
+                   // This onDeletePet is now more of a direct handler after confirmation in card.
+                  handleDeletePet(petId); 
                 }
               }}
             />
           ))}
         </div>
       ) : (
-        <Card className="text-center py-12">
+         <Card className="text-center py-12">
           <CardHeader>
-            <PawPrint className="mx-auto h-12 w-12 text-muted-foreground" />
-            <CardTitle className="mt-4 text-xl font-semibold">No Pets Yet!</CardTitle>
+            {searchTerm ? <Search className="mx-auto h-12 w-12 text-muted-foreground" /> : <PawPrint className="mx-auto h-12 w-12 text-muted-foreground" />}
+            <CardTitle className="mt-4 text-xl font-semibold">
+              {searchTerm ? "No Pets Found" : "No Pets Yet!"}
+            </CardTitle>
           </CardHeader>
           <CardContent>
             <CardDescription>
-              Click "Add New Pet" to get started and keep track of your furry companions.
+              {searchTerm 
+                ? `No pets match your search for "${searchTerm}". Try a different name or clear the search.`
+                : 'Click "Add New Pet" to get started and keep track of your furry companions.'}
             </CardDescription>
-            <div className="mt-6">
-              <AddPetForm onPetAdded={handlePetAdded} />
-            </div>
+            {!searchTerm && (
+              <div className="mt-6">
+                <AddPetForm onPetAdded={handlePetAdded} />
+              </div>
+            )}
           </CardContent>
         </Card>
       )}

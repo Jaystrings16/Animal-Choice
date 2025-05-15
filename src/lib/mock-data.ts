@@ -8,9 +8,14 @@ export const mockPets: Pet[] = [
 ];
 
 export const mockHealthRecords: HealthRecord[] = [
-  { id: 'hr1', petId: 'pet1', treatment: 'Annual Vaccination', date: new Date(2023, 5, 15).toISOString(), notes: 'No adverse reactions.' },
+  { id: 'hr1', petId: 'pet1', treatment: 'Annual Checkup', date: new Date(2023, 5, 15).toISOString(), notes: 'No adverse reactions.' },
   { id: 'hr2', petId: 'pet1', treatment: 'Flea and Tick Prevention', date: new Date(2023, 6, 1).toISOString() },
   { id: 'hr3', petId: 'pet2', treatment: 'Dental Cleaning', date: new Date(2023, 4, 20).toISOString(), notes: 'Mild tartar buildup removed.' },
+  { id: 'hr4', petId: 'pet1', treatment: 'Rabies Vaccination', date: new Date(2023, 7, 1).toISOString(), notes: '3-year booster.' },
+  { id: 'hr5', petId: 'pet2', treatment: 'Annual Canine Distemper Shot', date: new Date(2023, 8, 5).toISOString() },
+  { id: 'hr6', petId: 'pet3', treatment: 'FVRCP Vaccination (Booster)', date: new Date(2023, 9, 10).toISOString(), notes: 'All good.' },
+  { id: 'hr7', petId: 'pet1', treatment: 'Bordetella Vaccination', date: new Date(2023, 7, 1).toISOString(), notes: 'For kennel visit.' },
+  { id: 'hr8', petId: 'pet3', treatment: 'Leukemia Virus Shot', date: new Date(2022, 11, 10).toISOString() },
 ];
 
 export const mockDogBreeds: DogBreed[] = [

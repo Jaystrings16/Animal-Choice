@@ -11,6 +11,7 @@ import {
   Settings,
   UserCircle,
   Image as ImageIcon,
+  Syringe, // Added Syringe icon
 } from 'lucide-react';
 import {
   SidebarProvider,
@@ -35,6 +36,7 @@ export default function AppLayout({ children }: { children: ReactNode }) {
     { href: '/dashboard', label: 'Dashboard', icon: Home },
     { href: '/pets', label: 'My Pets', icon: PawPrint },
     { href: '/breeds', label: 'Breed Directory', icon: BookMarked },
+    { href: '/vaccinations', label: 'Vaccinations', icon: Syringe }, // Added Vaccinations link
     { href: '/first-aid', label: 'First Aid Tips', icon: LifeBuoy },
     { href: '/ai-first-aid', label: 'AI First Aid', icon: Sparkles },
   ];
