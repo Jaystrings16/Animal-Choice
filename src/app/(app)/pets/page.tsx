@@ -9,6 +9,7 @@ import { TreatmentLogList } from '@/components/pets/treatment-log-list';
 import { AddTreatmentRecordForm } from '@/components/pets/add-treatment-record-form';
 import { PetImageUpload } from '@/components/pets/pet-image-upload';
 import { PetImageGallery } from '@/components/pets/pet-image-gallery';
+import { UpdatePetHealthForm } from '@/components/pets/update-pet-health-form'; // Added import
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
@@ -29,14 +30,13 @@ export default function PetsPage() {
   const [pets, setPets] = useState<Pet[]>([]);
   const [healthRecords, setHealthRecords] = useState<HealthRecord[]>([]);
   const [selectedPet, setSelectedPet] = useState<Pet | null>(null);
+  const [editingPet, setEditingPet] = useState<Pet | null>(null); // State for the pet being edited
   const [petImages, setPetImages] = useState<Record<string, PetGalleryImage[]>>({}); // Pet ID -> images array
   const { toast } = useToast();
 
   useEffect(() => {
-    // Simulate fetching data
     setPets(mockPets);
     setHealthRecords(mockHealthRecords);
-    // Initialize pet images with placeholders from pet.imageUrl
     const initialImages: Record<string, PetGalleryImage[]> = {};
     mockPets.forEach(pet => {
       if (pet.imageUrl) {
@@ -50,7 +50,7 @@ export default function PetsPage() {
 
   const handlePetAdded = (newPet: Pet) => {
     setPets((prevPets) => [...prevPets, newPet]);
-    setPetImages(prev => ({ ...prev, [newPet.id]: [] })); // Initialize images for new pet
+    setPetImages(prev => ({ ...prev, [newPet.id]: [] }));
   };
 
   const handleRecordAdded = (newRecord: HealthRecord) => {
@@ -81,13 +81,16 @@ export default function PetsPage() {
     toast({ title: "Pet Deleted", description: "The pet and their records have been removed." });
   };
 
-  // Placeholder for edit pet functionality
-  const handleEditPet = (pet: Pet) => {
-    toast({ title: "Edit Pet", description: `Editing ${pet.name} (not implemented).` });
+  const handlePetUpdated = (updatedPet: Pet) => {
+    setPets(prevPets => prevPets.map(p => (p.id === updatedPet.id ? updatedPet : p)));
+    if (selectedPet?.id === updatedPet.id) {
+      setSelectedPet(updatedPet); // Update selectedPet if it was the one being edited
+    }
+    setEditingPet(null); // Close the dialog
+    // Toast is handled within UpdatePetHealthForm
   };
 
-
-  if (selectedPet) {
+  if (selectedPet && !editingPet) { // Ensure editingPet dialog isn't also trying to show
     const petSpecificRecords = healthRecords.filter(hr => hr.petId === selectedPet.id);
     const currentPetImages = petImages[selectedPet.id] || [];
 
@@ -127,7 +130,7 @@ export default function PetsPage() {
                 <CardTitle className="flex items-center gap-2"><PawPrint /> Pet Actions</CardTitle>
               </CardHeader>
               <CardContent className="flex flex-col gap-2">
-                 <Button variant="outline" onClick={() => handleEditPet(selectedPet)}>
+                 <Button variant="outline" onClick={() => setEditingPet(selectedPet)}>
                     <Edit3 className="mr-2 h-4 w-4" /> Edit Pet Details
                   </Button>
                   <AlertDialog>
@@ -169,13 +172,11 @@ export default function PetsPage() {
               key={pet.id} 
               pet={pet} 
               onSelectPet={setSelectedPet}
-              onEditPet={handleEditPet}
+              onEditPet={setEditingPet} // Updated to use setEditingPet
               onDeletePet={(petId) => {
-                // For list view, directly trigger delete confirmation without selecting pet first
                 const petToDelete = pets.find(p => p.id === petId);
                 if (petToDelete) {
-                  // Could use a modal here too or a simpler confirm() for brevity
-                  if(confirm(`Are you sure you want to delete ${petToDelete.name}?`)) {
+                  if(confirm(`Are you sure you want to delete ${petToDelete.name}?`)) { // Consider replacing confirm with AlertDialog for consistency
                     handleDeletePet(petId);
                   }
                 }
@@ -198,6 +199,14 @@ export default function PetsPage() {
             </div>
           </CardContent>
         </Card>
+      )}
+      {editingPet && (
+        <UpdatePetHealthForm
+          pet={editingPet}
+          isOpen={!!editingPet}
+          onOpenChange={(open) => { if (!open) setEditingPet(null); }}
+          onPetUpdated={handlePetUpdated}
+        />
       )}
     </div>
   );
