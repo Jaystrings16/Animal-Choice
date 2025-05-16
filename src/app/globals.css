@@ -9,96 +9,96 @@ body {
 @layer base {
   :root {
     --background: 0 0% 100%; /* White */
-    --foreground: 224 71.4% 4.1%; /* Dark Blue */
+    --foreground: 220 90% 15%; /* Dark Blue for text */
 
     --card: 0 0% 100%;
-    --card-foreground: 224 71.4% 4.1%;
+    --card-foreground: 220 90% 15%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 224 71.4% 4.1%;
+    --popover-foreground: 220 90% 15%;
 
-    --primary: 195 100% 81.2%; /* Calm Blue #A0E9FF */
-    --primary-foreground: 195 100% 20%; /* Darker Blue */
+    --primary: 210 100% 50%; /* Vibrant Blue */
+    --primary-foreground: 0 0% 100%; /* White */
 
-    --secondary: 140 100% 87.3%; /* Gentle Green #BFFFCD */
-    --secondary-foreground: 140 100% 25%; /* Darker Green */
+    --secondary: 340 90% 65%; /* Bright Pink */
+    --secondary-foreground: 0 0% 100%; /* White */
 
-    --muted: 220 14.3% 95.9%; /* Very Light Gray */
-    --muted-foreground: 220 8.9% 46.1%; /* Gray */
+    --muted: 220 20% 96%; /* Very Light Gray-Blue */
+    --muted-foreground: 220 10% 45%; /* Muted Gray-Blue */
 
-    --accent: 30 100% 63.3%; /* Warm Orange #FFB347 */
-    --accent-foreground: 0 0% 100%; /* White for contrast on Orange */
+    --accent: 340 90% 65%; /* Using Pink as accent */
+    --accent-foreground: 0 0% 100%; /* White */
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
 
-    --border: 220 13% 91%; /* Light Gray */
-    --input: 220 13% 91%; /* Light Gray */
-    --ring: 195 100% 70%; /* Slightly Darker Calm Blue for rings */
+    --border: 220 20% 88%; /* Light Gray-Blue Border */
+    --input: 220 20% 88%; /* Light Gray-Blue Input */
+    --ring: 210 100% 60%; /* Slightly lighter Vibrant Blue for rings */
 
     --radius: 0.5rem;
 
     /* Sidebar Specific Theme */
-    --sidebar-background: 210 40% 98%; /* Very Light Blue/Almost White */
-    --sidebar-foreground: 224 71.4% 4.1%; /* Dark Blue */
-    --sidebar-primary: 195 100% 81.2%; /* Calm Blue */
-    --sidebar-primary-foreground: 195 100% 20%; /* Darker Blue */
-    --sidebar-accent: 140 100% 87.3%; /* Gentle Green as sidebar accent */
-    --sidebar-accent-foreground: 140 100% 25%; /* Darker Green for sidebar accent foreground */
-    --sidebar-border: 220 13% 85%; /* Slightly Darker Gray */
-    --sidebar-ring: 195 100% 70%; /* Calm Blue for rings */
+    --sidebar-background: 220 30% 98%; /* Very Light Off-White/Blueish */
+    --sidebar-foreground: 220 90% 15%; /* Dark Blue */
+    --sidebar-primary: 210 100% 50%; /* Vibrant Blue */
+    --sidebar-primary-foreground: 0 0% 100%; /* White */
+    --sidebar-accent: 340 90% 70%; /* Slightly lighter Pink for sidebar accent */
+    --sidebar-accent-foreground: 0 0% 100%; /* White */
+    --sidebar-border: 220 20% 85%; /* Slightly Darker Gray-Blue */
+    --sidebar-ring: 210 100% 60%; /* Vibrant Blue for rings */
 
-    --chart-1: 195 100% 81.2%; /* Calm Blue */
-    --chart-2: 140 100% 87.3%; /* Gentle Green */
-    --chart-3: 30 100% 63.3%; /* Warm Orange */
-    --chart-4: 210 100% 70%; 
-    --chart-5: 200 100% 75%;
+    --chart-1: 210 100% 50%; /* Vibrant Blue */
+    --chart-2: 340 90% 65%; /* Bright Pink */
+    --chart-3: 45 100% 55%; /* Yellow/Orange for contrast */
+    --chart-4: 180 70% 45%; /* Teal */
+    --chart-5: 270 70% 60%; /* Purple */
   }
 
   .dark {
-    --background: 224 71.4% 4.1%; /* Dark Blue */
-    --foreground: 210 20% 98%; /* Light Gray/Off-White */
+    --background: 220 30% 10%; /* Dark Blueish Gray */
+    --foreground: 220 15% 90%; /* Light Gray-Blue */
 
-    --card: 224 71.4% 4.1%;
-    --card-foreground: 210 20% 98%;
+    --card: 220 30% 12%;
+    --card-foreground: 220 15% 90%;
 
-    --popover: 224 71.4% 4.1%;
-    --popover-foreground: 210 20% 98%;
+    --popover: 220 30% 10%;
+    --popover-foreground: 220 15% 90%;
 
-    --primary: 195 100% 81.2%; /* Calm Blue */
-    --primary-foreground: 195 100% 20%; /* Darker Blue */
+    --primary: 210 100% 55%; /* Vibrant Blue (slightly lighter for dark) */
+    --primary-foreground: 0 0% 100%; 
 
-    --secondary: 140 100% 30%; /* Darker Gentle Green */
-    --secondary-foreground: 140 100% 90%; /* Lighter Green */
-    
-    --muted: 220 14.3% 15.9%; /* Dark Gray */
-    --muted-foreground: 220 8.9% 56.1%; /* Lighter Gray */
+    --secondary: 340 90% 70%; /* Bright Pink (slightly lighter for dark) */
+    --secondary-foreground: 0 0% 100%;
 
-    --accent: 30 100% 63.3%; /* Warm Orange */
-    --accent-foreground: 30 100% 15%; /* Dark Orange/Brown */
+    --muted: 220 20% 20%; /* Darker Gray-Blue */
+    --muted-foreground: 220 10% 60%; 
 
-    --destructive: 0 62.8% 30.6%;
+    --accent: 340 90% 70%; /* Pink */
+    --accent-foreground: 0 0% 100%; 
+
+    --destructive: 0 70% 50%;
     --destructive-foreground: 0 0% 98%;
 
-    --border: 220 13% 21%; /* Darker Gray */
-    --input: 220 13% 21%; /* Darker Gray */
-    --ring: 195 100% 70%; /* Slightly Darker Calm Blue */
+    --border: 220 20% 30%; 
+    --input: 220 20% 30%; 
+    --ring: 210 100% 65%; 
 
     /* Sidebar Specific Theme - Dark */
-    --sidebar-background: 224 71.4% 6.1%; /* Slightly darker blue than main dark bg */
-    --sidebar-foreground: 210 20% 90%; /* Lighter gray for text */
-    --sidebar-primary: 195 100% 81.2%; /* Calm Blue */
-    --sidebar-primary-foreground: 195 100% 20%; /* Darker Blue */
-    --sidebar-accent: 140 100% 35%; /* Darker Gentle Green */
-    --sidebar-accent-foreground: 140 100% 90%; /* Lighter Green */
-    --sidebar-border: 220 13% 18%; /* Even Darker Gray */
-    --sidebar-ring: 195 100% 70%; /* Calm Blue */
+    --sidebar-background: 220 30% 8%; 
+    --sidebar-foreground: 220 15% 85%; 
+    --sidebar-primary: 210 100% 55%; 
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 340 90% 70%; 
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 220 20% 25%; 
+    --sidebar-ring: 210 100% 65%;
 
-    --chart-1: 195 100% 70%;
-    --chart-2: 140 100% 60%;
-    --chart-3: 30 100% 50%;
-    --chart-4: 210 100% 60%;
-    --chart-5: 200 100% 65%;
+    --chart-1: 210 100% 60%;
+    --chart-2: 340 90% 70%;
+    --chart-3: 45 100% 60%;
+    --chart-4: 180 70% 50%;
+    --chart-5: 270 70% 65%;
   }
 }
 

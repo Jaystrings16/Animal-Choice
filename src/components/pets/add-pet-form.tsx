@@ -30,9 +30,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { PlusCircle } from "lucide-react";
+import { PlusCircle, Loader2 } from "lucide-react";
 import type { Pet } from "@/types";
-import { useToast } from "@/hooks/use-toast";
 import { useState } from "react";
 
 const petFormSchema = z.object({
@@ -40,18 +39,22 @@ const petFormSchema = z.object({
   type: z.enum(["Dog", "Cat", "Other"], {
     required_error: "Pet type is required",
   }),
-  age: z.coerce.number().min(0, "Age must be a positive number").int(),
+  age: z.coerce.number().min(0, "Age must be a positive number.").int("Age must be an integer."),
+  imageUrl: z.string().url("Must be a valid URL for image (e.g., https://placehold.co/300x200.png)").optional().or(z.literal('')),
 });
 
 type PetFormValues = z.infer<typeof petFormSchema>;
 
+// This type is for what the onPetAdded prop expects, which doesn't include id/userId/timestamps
+type PetDataForCreation = Omit<Pet, 'id' | 'userId' | 'createdAt' | 'updatedAt'>;
+
 interface AddPetFormProps {
-  onPetAdded: (pet: Pet) => void;
+  onPetAdded: (petData: PetDataForCreation) => Promise<void>; // Adjusted to be async
 }
 
 export function AddPetForm({ onPetAdded }: AddPetFormProps) {
-  const { toast } = useToast();
   const [isOpen, setIsOpen] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const form = useForm<PetFormValues>({
     resolver: zodResolver(petFormSchema),
@@ -59,26 +62,36 @@ export function AddPetForm({ onPetAdded }: AddPetFormProps) {
       name: "",
       type: undefined,
       age: 0,
+      imageUrl: "",
     },
   });
 
   async function onSubmit(values: PetFormValues) {
-    // In a real app, this would interact with a backend/Firebase
-    const newPet: Pet = {
-      id: `pet-${Date.now()}`, // Temporary ID
-      ...values,
+    setIsSubmitting(true);
+    // The parent component (PetsPage) will handle adding userId and calling Firestore
+    const petDataToCreate: PetDataForCreation = {
+        name: values.name,
+        type: values.type,
+        age: values.age,
+        imageUrl: values.imageUrl || undefined, // Set to undefined if empty string
     };
-    onPetAdded(newPet);
-    toast({
-      title: "Pet Added!",
-      description: `${values.name} has been added to your pets.`,
-    });
-    form.reset();
-    setIsOpen(false);
+    try {
+        await onPetAdded(petDataToCreate);
+        form.reset();
+        setIsOpen(false);
+    } catch (error) {
+        // Error is handled by parent (toast)
+        console.error("Submission error in AddPetForm:", error);
+    } finally {
+        setIsSubmitting(false);
+    }
   }
 
   return (
-    <Dialog open={isOpen} onOpenChange={setIsOpen}>
+    <Dialog open={isOpen} onOpenChange={(open) => {
+        setIsOpen(open);
+        if (!open) form.reset(); // Reset form when dialog is closed
+    }}>
       <DialogTrigger asChild>
         <Button variant="default" className="bg-accent hover:bg-accent/90 text-accent-foreground">
           <PlusCircle className="mr-2 h-4 w-4" /> Add New Pet
@@ -88,11 +101,11 @@ export function AddPetForm({ onPetAdded }: AddPetFormProps) {
         <DialogHeader>
           <DialogTitle>Add a New Pet</DialogTitle>
           <DialogDescription>
-            Enter the details for your new furry friend.
+            Enter the details for your new furry friend. Click save when you're done.
           </DialogDescription>
         </DialogHeader>
         <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 py-4">
             <FormField
               control={form.control}
               name="name"
@@ -144,9 +157,25 @@ export function AddPetForm({ onPetAdded }: AddPetFormProps) {
                 </FormItem>
               )}
             />
+            <FormField
+              control={form.control}
+              name="imageUrl"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Image URL (Optional)</FormLabel>
+                  <FormControl>
+                    <Input placeholder="https://placehold.co/300x200.png" {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
             <DialogFooter>
-              <Button type="button" variant="outline" onClick={() => setIsOpen(false)}>Cancel</Button>
-              <Button type="submit" className="bg-primary hover:bg-primary/90 text-primary-foreground">Save Pet</Button>
+              <Button type="button" variant="outline" onClick={() => setIsOpen(false)} disabled={isSubmitting}>Cancel</Button>
+              <Button type="submit" className="bg-primary hover:bg-primary/90 text-primary-foreground" disabled={isSubmitting}>
+                {isSubmitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                Save Pet
+              </Button>
             </DialogFooter>
           </form>
         </Form>

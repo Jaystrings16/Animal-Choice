@@ -28,11 +28,9 @@ import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { cn } from "@/lib/utils";
 import { format } from "date-fns";
-import { CalendarIcon, PlusCircle } from "lucide-react";
+import { CalendarIcon, PlusCircle, Loader2 } from "lucide-react";
 import type { HealthRecord } from "@/types";
-import { useToast } from "@/hooks/use-toast";
 import { useState } from "react";
-
 
 const treatmentRecordSchema = z.object({
   treatment: z.string().min(1, "Treatment description is required"),
@@ -40,16 +38,21 @@ const treatmentRecordSchema = z.object({
   notes: z.string().optional(),
 });
 
+// Form values type
 type TreatmentRecordFormValues = z.infer<typeof treatmentRecordSchema>;
 
+// Type for data passed to onRecordAdded callback (Firestore structure without IDs/auto-timestamps)
+type HealthRecordDataForCreation = Omit<HealthRecord, 'id' | 'petId' | 'userId' | 'createdAt'>;
+
+
 interface AddTreatmentRecordFormProps {
-  petId: string;
-  onRecordAdded: (record: HealthRecord) => void;
+  petId: string; // Parent will pass this
+  onRecordAdded: (recordData: HealthRecordDataForCreation) => Promise<void>; // Adjusted to be async
 }
 
 export function AddTreatmentRecordForm({ petId, onRecordAdded }: AddTreatmentRecordFormProps) {
-  const { toast } = useToast();
   const [isOpen, setIsOpen] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const form = useForm<TreatmentRecordFormValues>({
     resolver: zodResolver(treatmentRecordSchema),
@@ -61,23 +64,29 @@ export function AddTreatmentRecordForm({ petId, onRecordAdded }: AddTreatmentRec
   });
 
   async function onSubmit(values: TreatmentRecordFormValues) {
-    const newRecord: HealthRecord = {
-      id: `hr-${Date.now()}`, // Temporary ID
-      petId,
-      ...values,
-      date: values.date.toISOString(),
+    setIsSubmitting(true);
+    const recordDataToCreate: HealthRecordDataForCreation = {
+        treatment: values.treatment,
+        date: values.date.toISOString(), // Store as ISO string
+        notes: values.notes || undefined,
     };
-    onRecordAdded(newRecord);
-    toast({
-      title: "Treatment Record Added!",
-      description: `Record for ${values.treatment} on ${format(values.date, 'PPP')} has been added.`,
-    });
-    form.reset();
-    setIsOpen(false);
+    try {
+        await onRecordAdded(recordDataToCreate); // Parent (PetsPage) handles Firestore call with petId and userId
+        form.reset({ treatment: "", date: new Date(), notes: ""}); // Reset with new Date object
+        setIsOpen(false);
+    } catch (error) {
+        // Error is handled by parent (toast)
+        console.error("Submission error in AddTreatmentRecordForm:", error);
+    } finally {
+        setIsSubmitting(false);
+    }
   }
 
   return (
-    <Dialog open={isOpen} onOpenChange={setIsOpen}>
+    <Dialog open={isOpen} onOpenChange={(open) => {
+        setIsOpen(open);
+        if (!open) form.reset({ treatment: "", date: new Date(), notes: ""}); // Reset form when dialog is closed
+    }}>
       <DialogTrigger asChild>
         <Button variant="outline">
           <PlusCircle className="mr-2 h-4 w-4" /> Add Treatment Record
@@ -91,7 +100,7 @@ export function AddTreatmentRecordForm({ petId, onRecordAdded }: AddTreatmentRec
           </DialogDescription>
         </DialogHeader>
         <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 py-4">
             <FormField
               control={form.control}
               name="treatment"
@@ -134,7 +143,7 @@ export function AddTreatmentRecordForm({ petId, onRecordAdded }: AddTreatmentRec
                       <Calendar
                         mode="single"
                         selected={field.value}
-                        onSelect={field.onChange}
+                        onSelect={(date) => field.onChange(date || new Date())} // Ensure a date is always passed
                         disabled={(date) =>
                           date > new Date() || date < new Date("1900-01-01")
                         }
@@ -160,8 +169,11 @@ export function AddTreatmentRecordForm({ petId, onRecordAdded }: AddTreatmentRec
               )}
             />
             <DialogFooter>
-              <Button type="button" variant="outline" onClick={() => setIsOpen(false)}>Cancel</Button>
-              <Button type="submit" className="bg-primary hover:bg-primary/90 text-primary-foreground">Save Record</Button>
+              <Button type="button" variant="outline" onClick={() => setIsOpen(false)} disabled={isSubmitting}>Cancel</Button>
+              <Button type="submit" className="bg-primary hover:bg-primary/90 text-primary-foreground" disabled={isSubmitting}>
+                {isSubmitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                Save Record
+              </Button>
             </DialogFooter>
           </form>
         </Form>
