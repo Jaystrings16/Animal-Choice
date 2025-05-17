@@ -5,6 +5,8 @@ export interface UserProfile {
   displayName: string | null;
   photoURL: string | null;
   role?: 'Pet Owner' | 'Vet'; // Role can be optional until set
+  createdAt?: firebase.firestore.Timestamp; // Added for consistency
+  updatedAt?: firebase.firestore.Timestamp; // Added for consistency
 }
 
 export interface Pet {
@@ -14,7 +16,6 @@ export interface Pet {
   type: 'Dog' | 'Cat' | 'Other';
   age: number;
   imageUrl?: string;
-  // Firestore might add createdAt/updatedAt automatically or can be added manually
   createdAt?: firebase.firestore.Timestamp;
   updatedAt?: firebase.firestore.Timestamp;
 }
@@ -27,6 +28,7 @@ export interface HealthRecord {
   date: string; // ISO date string
   notes?: string;
   createdAt?: firebase.firestore.Timestamp;
+  updatedAt?: firebase.firestore.Timestamp; // Added for consistency
 }
 
 export interface DogBreed {
@@ -48,6 +50,21 @@ export interface FirstAidTip {
   imageUrl?: string;
 }
 
+export interface AppointmentReminder {
+  id: string; // Firestore document ID
+  vetId: string; // UID of the vet who set the reminder
+  petOwnerId: string; // UID of the pet owner for whom the reminder is set
+  petId?: string; // Optional: ID of the specific pet
+  petName?: string; // Optional: Name of the specific pet
+  reminderTitle: string;
+  reminderDate: string; // ISO date string
+  notes?: string;
+  status: 'pending' | 'sent' | 'acknowledged' | 'completed' | 'cancelled'; // Status of the reminder
+  createdAt: firebase.firestore.Timestamp;
+  updatedAt: firebase.firestore.Timestamp;
+}
+
+
 // This is needed for firebase.firestore.Timestamp type
 // It's better to import 'firebase/firestore' but for simplicity here,
 // we'll declare a namespace if not using direct imports in all files.
@@ -61,3 +78,4 @@ declare global {
     }
   }
 }
+
