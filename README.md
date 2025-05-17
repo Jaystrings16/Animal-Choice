@@ -1,5 +1,13 @@
-# Firebase Studio
+import { DialogContent, DialogTitle } from "@radix-ui/react-dialog";
 
-This is a NextJS starter in Firebase Studio.
+<DialogContent>
+  <DialogTitle>ANIMAL CHOICE</DialogTitle>
+    {/* Your other content */}
+      <p>Welcome to the veterinary dashboard</p>
+      </DialogContent>import { DialogContent, DialogTitle } from "@radix-ui/react-dialog";
 
-To get started, take a look at src/app/page.tsx.
+      <DialogContent>
+        <DialogTitle>ANIMAL CHOICE</DialogTitle>
+          {/* Your other content */}
+            <p>Welcome to the veterinary dashboard</p>
+            </DialogContent>
