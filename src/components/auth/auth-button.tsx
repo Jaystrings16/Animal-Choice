@@ -8,7 +8,7 @@ import { useAuth } from '@/contexts/auth-context';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
-import { UserCircle, Settings, LogOut, Loader2, Shield, PawPrint } from 'lucide-react';
+import { UserCircle, Settings, LogOut, Loader2, ShieldCheck, PawPrint } from 'lucide-react'; // Added ShieldCheck
 
 export function AuthButton() {
   const { user, userProfile, loading } = useAuth();
