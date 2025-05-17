@@ -44,7 +44,7 @@ export default function DashboardPage() {
   const welcomeDescription = isVet ? "Access tools and information to assist in your practice." : "Your all-in-one pet health tracker.";
   const heroButtonText = isVet ? "View Patient List" : "Add Your First Pet";
   const heroButtonLink = isVet ? "/patients" : "/pets"; // /patients is a placeholder
-  const heroButtonIcon = isVet ? Users : PawPrint;
+  const HeroButtonIcon = isVet ? Users : PawPrint; // Renamed variable to avoid conflict with potential component
   const heroImageHint = isVet ? "veterinarian clinic" : "pet owner";
   const heroImageAlt = isVet ? "Veterinarian with a pet" : "Happy pet and owner";
   const heroParagraph = isVet 
@@ -80,7 +80,7 @@ export default function DashboardPage() {
               <Link href={heroButtonLink} passHref>
                 <Button variant="default" className="bg-accent hover:bg-accent/90 text-accent-foreground">
                   {heroButtonText}
-                  <heroButtonIcon className="ml-2 h-4 w-4" />
+                  <HeroButtonIcon className="ml-2 h-4 w-4" />
                 </Button>
               </Link>
             </div>
