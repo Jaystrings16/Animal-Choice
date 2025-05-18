@@ -149,3 +149,4 @@ export const mockFirstAidTips: FirstAidTip[] = [
     imageUrl: 'https://placehold.co/400x250.png',
   }
 ];
+
