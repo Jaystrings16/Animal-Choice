@@ -14,12 +14,12 @@ export function BreedCard({ breed }: BreedCardProps) {
     <Card className="flex flex-col overflow-hidden shadow-lg h-full transition-transform hover:scale-[1.02] hover:shadow-xl">
       <div className="relative h-56 w-full">
         <Image
-          src={breed.imageUrl}
+          src={breed.imageUrl || 'https://placehold.co/400x300.png'}
           alt={breed.breedName}
           layout="fill"
           objectFit="cover"
           className="rounded-t-lg"
-          data-ai-hint="dog breed"
+          data-ai-hint={`${breed.breedName.toLowerCase()} dog`}
         />
       </div>
       <CardHeader className="p-4">

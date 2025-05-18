@@ -13,16 +13,17 @@ interface PetCardProps {
 }
 
 export function PetCard({ pet, onSelectPet, onEditPet, onDeletePet }: PetCardProps) {
+  const petTypeHint = pet.type.toLowerCase() === 'other' ? 'animal pet' : pet.type.toLowerCase();
   return (
     <Card className="overflow-hidden shadow-lg transition-transform hover:scale-[1.02] hover:shadow-xl flex flex-col h-full">
       <CardHeader className="p-0">
         <div className="relative h-48 w-full">
           <Image
-            src={pet.imageUrl || `https://placehold.co/300x200.png?text=${encodeURIComponent(pet.name)}`}
+            src={pet.imageUrl || `https://placehold.co/300x225.png`}
             alt={pet.name}
             layout="fill"
             objectFit="cover"
-            data-ai-hint={`${pet.type.toLowerCase()} animal`}
+            data-ai-hint={pet.imageUrl ? `${petTypeHint} portrait` : `${petTypeHint} illustration`}
           />
         </div>
       </CardHeader>

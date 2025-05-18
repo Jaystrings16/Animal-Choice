@@ -5,9 +5,9 @@ import type { Pet, HealthRecord, DogBreed, FirstAidTip } from '@/types';
 // It's kept here for fallback or for pages not yet migrated.
 
 export const mockPets: Pet[] = [
-  // { id: 'pet1', userId: 'user1', name: 'Buddy', type: 'Dog', age: 5, imageUrl: 'https://placehold.co/300x300.png?text=Buddy' },
-  // { id: 'pet2', userId: 'user1', name: 'Lucy', type: 'Dog', age: 3, imageUrl: 'https://placehold.co/300x300.png?text=Lucy' },
-  // { id: 'pet3', userId: 'user2', name: 'Whiskers', type: 'Cat', age: 7, imageUrl: 'https://placehold.co/300x300.png?text=Whiskers' },
+  // { id: 'pet1', userId: 'user1', name: 'Buddy', type: 'Dog', age: 5, imageUrl: 'https://placehold.co/300x225.png' },
+  // { id: 'pet2', userId: 'user1', name: 'Lucy', type: 'Dog', age: 3, imageUrl: 'https://placehold.co/300x225.png' },
+  // { id: 'pet3', userId: 'user2', name: 'Whiskers', type: 'Cat', age: 7, imageUrl: 'https://placehold.co/300x225.png' },
 ];
 
 export const mockHealthRecords: HealthRecord[] = [
@@ -97,7 +97,7 @@ export const mockFirstAidTips: FirstAidTip[] = [
   },
   {
     id: 'tip2',
-    category: 'Bleeding (Minor)',
+    category: 'Bleeding',
     title: 'Controlling Minor Bleeding',
     description: 'For minor cuts or scrapes, these steps can help control bleeding until you can see a vet if needed.',
     steps: [
@@ -110,7 +110,7 @@ export const mockFirstAidTips: FirstAidTip[] = [
   },
   {
     id: 'tip3',
-    category: 'Poisoning (Suspected)',
+    category: 'Poisoning',
     title: 'Suspected Poisoning Actions',
     description: 'If you suspect your pet has ingested something toxic, time is of the essence. Do not wait for symptoms to appear.',
     steps: [
@@ -123,7 +123,7 @@ export const mockFirstAidTips: FirstAidTip[] = [
   },
   {
     id: 'tip4',
-    category: 'Burns (Minor Thermal)',
+    category: 'Burns',
     title: 'Treating Minor Thermal Burns',
     description: 'For minor thermal burns (e.g., from hot liquids or surfaces). Severe burns require immediate vet care.',
     steps: [

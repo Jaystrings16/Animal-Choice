@@ -25,17 +25,17 @@ export default function DashboardPage() {
   const isVet = userProfile.role === 'Vet';
 
   const petOwnerQuickLinks = [
-    { title: 'My Pets', description: 'Manage your pets profiles and health records.', href: '/pets', icon: PawPrint, dataAiHint: "dog cat" },
-    { title: 'Breed Directory', description: 'Explore different dog breeds.', href: '/breeds', icon: BookMarked, dataAiHint: "books library" },
-    { title: 'First Aid Tips', description: 'Access essential first aid information.', href: '/first-aid', icon: LifeBuoy, dataAiHint: "medical emergency" },
-    { title: 'AI Symptom Checker', description: 'Get AI-powered symptom insights.', href: '/symptom-diagnosis', icon: FileText, dataAiHint: "artificial intelligence chart" },
+    { title: 'My Pets', description: 'Manage your pets profiles and health records.', href: '/pets', icon: PawPrint },
+    { title: 'Breed Directory', description: 'Explore different dog breeds.', href: '/breeds', icon: BookMarked },
+    { title: 'First Aid Tips', description: 'Access essential first aid information.', href: '/first-aid', icon: LifeBuoy },
+    { title: 'AI Symptom Checker', description: 'Get AI-powered symptom insights.', href: '/symptom-diagnosis', icon: FileText },
   ];
 
   const vetQuickLinks = [
-    { title: 'Patient Management', description: 'View and manage patient pet profiles.', href: '/patients', icon: Stethoscope, dataAiHint: "medical stethoscope" }, 
-    { title: 'Symptom Checker', description: 'Utilize AI for symptom analysis.', href: '/symptom-diagnosis', icon: FileText, dataAiHint: "artificial intelligence chart" },
-    { title: 'Breed Directory', description: 'Reference various dog breeds.', href: '/breeds', icon: BookMarked, dataAiHint: "books library" },
-    { title: 'First Aid Knowledge', description: 'Quick access to first aid protocols.', href: '/first-aid', icon: LifeBuoy, dataAiHint: "medical emergency" },
+    { title: 'Patient Management', description: 'View and manage patient pet profiles.', href: '/patients', icon: Stethoscope }, 
+    { title: 'Symptom Checker', description: 'Utilize AI for symptom analysis.', href: '/symptom-diagnosis', icon: FileText },
+    { title: 'Breed Directory', description: 'Reference various dog breeds.', href: '/breeds', icon: BookMarked },
+    { title: 'First Aid Knowledge', description: 'Quick access to first aid protocols.', href: '/first-aid', icon: LifeBuoy },
   ];
 
   const quickLinks = isVet ? vetQuickLinks : petOwnerQuickLinks;
@@ -45,6 +45,7 @@ export default function DashboardPage() {
   const heroButtonText = isVet ? "View Patient List" : "Add Your First Pet";
   const heroButtonLink = isVet ? "/patients" : "/pets";
   const HeroButtonIcon = isVet ? Users : PawPrint;
+  const heroImageSrc = isVet ? "https://placehold.co/600x338.png" : "https://placehold.co/600x338.png";
   const heroImageHint = isVet ? "veterinarian clinic" : "pet owner happy";
   const heroImageAlt = isVet ? "Veterinarian with a pet" : "Happy pet and owner";
   const heroParagraph = isVet 
@@ -57,7 +58,7 @@ export default function DashboardPage() {
       <PageHeader title={welcomeTitle} description={welcomeDescription} />
       
       <section className="mb-8">
-        <Card className="bg-primary/10 border-primary/30 shadow-lg">
+        <Card className="bg-primary/10 border-primary/30 shadow-xl">
           <CardHeader>
             <CardTitle className="text-2xl text-primary">{isVet ? "Practice Tools" : "Get Started"}</CardTitle>
             <CardDescription>
@@ -66,11 +67,11 @@ export default function DashboardPage() {
           </CardHeader>
           <CardContent className="flex flex-col md:flex-row items-center gap-6 p-6">
             <Image 
-              src="https://placehold.co/600x400.png" 
+              src={heroImageSrc} 
               alt={heroImageAlt}
               width={300} 
-              height={200} 
-              className="rounded-lg shadow-md aspect-video object-cover"
+              height={169} 
+              className="rounded-lg shadow-md aspect-[16/9] object-cover"
               data-ai-hint={heroImageHint}
             />
             <div className="flex-1">

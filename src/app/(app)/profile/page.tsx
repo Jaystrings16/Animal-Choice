@@ -35,7 +35,10 @@ export default function ProfilePage() {
       <Card className="max-w-2xl mx-auto shadow-xl">
         <CardHeader className="text-center p-6">
           <Avatar className="h-28 w-28 mx-auto mb-4 border-4 border-primary/50 shadow-md">
-            <AvatarImage src={userProfile.photoURL || undefined} alt={userProfile.displayName || "User Avatar"} data-ai-hint="person face" />
+            <AvatarImage 
+              src={userProfile.photoURL || 'https://placehold.co/112x112.png'} 
+              alt={userProfile.displayName || "User Avatar"} 
+              data-ai-hint="person avatar" />
             <AvatarFallback className="text-4xl">{getInitials(userProfile.displayName)}</AvatarFallback>
           </Avatar>
           <CardTitle className="text-3xl">{userProfile.displayName || 'User'}</CardTitle>

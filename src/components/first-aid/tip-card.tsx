@@ -13,18 +13,16 @@ interface TipCardProps {
 export function TipCard({ tip }: TipCardProps) {
   return (
     <Card className="overflow-hidden shadow-lg h-full flex flex-col transition-transform hover:scale-[1.02] hover:shadow-xl">
-      {tip.imageUrl && (
-        <div className="relative h-48 w-full">
-          <Image
-            src={tip.imageUrl}
-            alt={tip.title}
-            layout="fill"
-            objectFit="cover"
-            className="rounded-t-lg"
-            data-ai-hint={`${tip.category.toLowerCase()} first aid animal`}
-          />
-        </div>
-      )}
+      <div className="relative h-48 w-full">
+        <Image
+          src={tip.imageUrl || 'https://placehold.co/400x250.png'}
+          alt={tip.title}
+          layout="fill"
+          objectFit="cover"
+          className="rounded-t-lg"
+          data-ai-hint={`${tip.category.toLowerCase()} emergency animal`}
+        />
+      </div>
       <CardHeader className="p-4">
         <div className="flex justify-between items-start gap-2">
           <CardTitle className="text-lg font-semibold text-primary flex items-center gap-2">
@@ -58,6 +56,16 @@ export function TipCard({ tip }: TipCardProps) {
 export function SimpleTipCard({ tip }: TipCardProps) {
   return (
     <Card className="overflow-hidden shadow-lg">
+       <div className="relative h-48 w-full">
+        <Image
+          src={tip.imageUrl || 'https://placehold.co/400x250.png'}
+          alt={tip.title}
+          layout="fill"
+          objectFit="cover"
+          className="rounded-t-lg"
+          data-ai-hint={`${tip.category.toLowerCase()} emergency animal`}
+        />
+      </div>
       <CardHeader className="p-4">
          <div className="flex justify-between items-start">
           <CardTitle className="text-xl font-semibold text-primary flex items-center gap-2">
