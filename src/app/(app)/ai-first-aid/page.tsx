@@ -38,7 +38,7 @@ export default function AiFirstAidPage() {
         description="Get a personalized first aid tip for your pet based on their details."
       />
 
-      <Alert variant="default" className="mb-6 bg-secondary/30 border-secondary/50">
+      <Alert variant="default" className="mb-6 bg-secondary/20 border-secondary/40 shadow-sm">
         <Info className="h-4 w-4 text-secondary-foreground/80" />
         <AlertTitle className="text-secondary-foreground/90">Important Note</AlertTitle>
         <AlertDescription className="text-secondary-foreground/70">
@@ -65,7 +65,7 @@ export default function AiFirstAidPage() {
             </CardTitle>
             <CardDescription>Your personalized first aid tip will appear here.</CardDescription>
           </CardHeader>
-          <CardContent className="min-h-[200px] flex items-center justify-center">
+          <CardContent className="min-h-[200px] flex flex-col items-center justify-center p-6">
             {isLoading && (
               <div className="w-full space-y-3">
                 <Skeleton className="h-6 w-3/4" />
@@ -75,14 +75,14 @@ export default function AiFirstAidPage() {
               </div>
             )}
             {!isLoading && error && (
-              <Alert variant="destructive">
+              <Alert variant="destructive" className="w-full">
                 <AlertTriangle className="h-4 w-4" />
                 <AlertTitle>Error</AlertTitle>
                 <AlertDescription>{error}</AlertDescription>
               </Alert>
             )}
             {!isLoading && !error && aiTip && (
-              <Alert variant="default" className="bg-primary/10 border-primary/30">
+              <Alert variant="default" className="w-full bg-primary/10 border-primary/30">
                 <Sparkles className="h-4 w-4 text-primary" />
                 <AlertTitle className="font-semibold text-primary">Personalized First Aid Tip:</AlertTitle>
                 <AlertDescription className="text-lg text-foreground/90">
@@ -91,7 +91,7 @@ export default function AiFirstAidPage() {
               </Alert>
             )}
             {!isLoading && !error && !aiTip && (
-              <p className="text-muted-foreground">Fill out the form to generate a tip.</p>
+              <p className="text-muted-foreground text-center">Fill out the form to generate a tip. The AI will analyze your input to provide relevant advice.</p>
             )}
           </CardContent>
         </Card>

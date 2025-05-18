@@ -11,13 +11,14 @@ interface BreedCardProps {
 
 export function BreedCard({ breed }: BreedCardProps) {
   return (
-    <Card className="flex flex-col overflow-hidden shadow-lg h-full">
+    <Card className="flex flex-col overflow-hidden shadow-lg h-full transition-transform hover:scale-[1.02] hover:shadow-xl">
       <div className="relative h-56 w-full">
         <Image
           src={breed.imageUrl}
           alt={breed.breedName}
           layout="fill"
           objectFit="cover"
+          className="rounded-t-lg"
           data-ai-hint="dog breed"
         />
       </div>
@@ -39,10 +40,6 @@ export function BreedCard({ breed }: BreedCardProps) {
           {breed.lifespan && <Badge variant="secondary" className="flex items-center gap-1"><Heart className="h-3 w-3" /> {breed.lifespan}</Badge>}
         </div>
       </CardContent>
-      {/* CardFooter can be used for actions if needed in future */}
-      {/* <CardFooter className="p-4 pt-0">
-        <Button variant="outline" size="sm">Learn More</Button>
-      </CardFooter> */}
     </Card>
   );
 }

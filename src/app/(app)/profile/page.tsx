@@ -32,34 +32,40 @@ export default function ProfilePage() {
         description="View and manage your account details."
       />
 
-      <Card className="max-w-2xl mx-auto shadow-lg">
-        <CardHeader className="text-center">
-          <Avatar className="h-24 w-24 mx-auto mb-4 border-4 border-primary/50">
-            <AvatarImage src={userProfile.photoURL || undefined} alt={userProfile.displayName || "User Avatar"} data-ai-hint="person avatar" />
-            <AvatarFallback className="text-3xl">{getInitials(userProfile.displayName)}</AvatarFallback>
+      <Card className="max-w-2xl mx-auto shadow-xl">
+        <CardHeader className="text-center p-6">
+          <Avatar className="h-28 w-28 mx-auto mb-4 border-4 border-primary/50 shadow-md">
+            <AvatarImage src={userProfile.photoURL || undefined} alt={userProfile.displayName || "User Avatar"} data-ai-hint="person face" />
+            <AvatarFallback className="text-4xl">{getInitials(userProfile.displayName)}</AvatarFallback>
           </Avatar>
-          <CardTitle className="text-2xl">{userProfile.displayName || 'User'}</CardTitle>
-          <CardDescription className="flex items-center justify-center gap-2">
+          <CardTitle className="text-3xl">{userProfile.displayName || 'User'}</CardTitle>
+          <CardDescription className="flex items-center justify-center gap-2 text-md mt-1">
             {userProfile.role === 'Vet' ? <ShieldCheck className="h-5 w-5 text-accent" /> : <PawPrint className="h-5 w-5 text-accent" />}
             {userProfile.role || 'N/A'}
           </CardDescription>
         </CardHeader>
-        <CardContent className="space-y-4">
-          <div className="flex items-center gap-3 p-3 bg-muted/50 rounded-md">
-            <Mail className="h-5 w-5 text-muted-foreground" />
-            <span className="text-foreground/90">{userProfile.email || 'No email provided'}</span>
+        <CardContent className="space-y-4 p-6">
+          <div className="flex items-center gap-3 p-4 bg-muted/50 rounded-lg border">
+            <Mail className="h-6 w-6 text-muted-foreground" />
+            <div>
+                <p className="text-xs text-muted-foreground">Email Address</p>
+                <span className="text-foreground/90 font-medium">{userProfile.email || 'No email provided'}</span>
+            </div>
           </div>
-          <div className="flex items-center gap-3 p-3 bg-muted/50 rounded-md">
-            <UserCircle className="h-5 w-5 text-muted-foreground" />
-            <span className="text-foreground/90">User ID: {userProfile.uid}</span>
+          <div className="flex items-center gap-3 p-4 bg-muted/50 rounded-lg border">
+            <UserCircle className="h-6 w-6 text-muted-foreground" />
+             <div>
+                <p className="text-xs text-muted-foreground">User ID</p>
+                <span className="text-foreground/90 font-medium break-all">{userProfile.uid}</span>
+            </div>
           </div>
           
-          <div className="mt-6 text-center">
-            <Button variant="outline" disabled>
+          <div className="mt-8 text-center">
+            <Button variant="outline" disabled className="cursor-not-allowed">
               <Edit3 className="mr-2 h-4 w-4" /> Edit Profile (Coming Soon)
             </Button>
-            <p className="text-sm text-muted-foreground mt-2">
-              More profile customization options will be available in a future update.
+            <p className="text-sm text-muted-foreground mt-3">
+              More profile customization options, including changing your role or display name, will be available in a future update.
             </p>
           </div>
         </CardContent>

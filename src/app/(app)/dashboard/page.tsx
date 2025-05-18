@@ -28,12 +28,12 @@ export default function DashboardPage() {
     { title: 'My Pets', description: 'Manage your pets profiles and health records.', href: '/pets', icon: PawPrint, dataAiHint: "dog cat" },
     { title: 'Breed Directory', description: 'Explore different dog breeds.', href: '/breeds', icon: BookMarked, dataAiHint: "books library" },
     { title: 'First Aid Tips', description: 'Access essential first aid information.', href: '/first-aid', icon: LifeBuoy, dataAiHint: "medical emergency" },
-    { title: 'AI Symptom Checker', description: 'Get AI-powered symptom insights.', href: '/symptom-diagnosis', icon: FileText, dataAiHint: "artificial intelligence" },
+    { title: 'AI Symptom Checker', description: 'Get AI-powered symptom insights.', href: '/symptom-diagnosis', icon: FileText, dataAiHint: "artificial intelligence chart" },
   ];
 
   const vetQuickLinks = [
-    { title: 'Patient Management', description: 'View and manage patient pet profiles.', href: '/patients', icon: Stethoscope, dataAiHint: "medical stethoscope" }, // Placeholder - /patients page needs creation
-    { title: 'Symptom Checker', description: 'Utilize AI for symptom analysis.', href: '/symptom-diagnosis', icon: FileText, dataAiHint: "artificial intelligence" },
+    { title: 'Patient Management', description: 'View and manage patient pet profiles.', href: '/patients', icon: Stethoscope, dataAiHint: "medical stethoscope" }, 
+    { title: 'Symptom Checker', description: 'Utilize AI for symptom analysis.', href: '/symptom-diagnosis', icon: FileText, dataAiHint: "artificial intelligence chart" },
     { title: 'Breed Directory', description: 'Reference various dog breeds.', href: '/breeds', icon: BookMarked, dataAiHint: "books library" },
     { title: 'First Aid Knowledge', description: 'Quick access to first aid protocols.', href: '/first-aid', icon: LifeBuoy, dataAiHint: "medical emergency" },
   ];
@@ -43,9 +43,9 @@ export default function DashboardPage() {
   const welcomeTitle = isVet ? "Veterinarian Dashboard" : "Welcome to Pawsitive Steps!";
   const welcomeDescription = isVet ? "Access tools and information to assist in your practice." : "Your all-in-one pet health tracker.";
   const heroButtonText = isVet ? "View Patient List" : "Add Your First Pet";
-  const heroButtonLink = isVet ? "/patients" : "/pets"; // /patients is a placeholder
-  const HeroButtonIcon = isVet ? Users : PawPrint; // Renamed variable to avoid conflict with potential component
-  const heroImageHint = isVet ? "veterinarian clinic" : "pet owner";
+  const heroButtonLink = isVet ? "/patients" : "/pets";
+  const HeroButtonIcon = isVet ? Users : PawPrint;
+  const heroImageHint = isVet ? "veterinarian clinic" : "pet owner happy";
   const heroImageAlt = isVet ? "Veterinarian with a pet" : "Happy pet and owner";
   const heroParagraph = isVet 
     ? "Pawsitive Steps provides you with tools to manage patient records, leverage AI for diagnostics, and access critical information efficiently."
@@ -57,23 +57,23 @@ export default function DashboardPage() {
       <PageHeader title={welcomeTitle} description={welcomeDescription} />
       
       <section className="mb-8">
-        <Card className="bg-primary/10 border-primary/30">
+        <Card className="bg-primary/10 border-primary/30 shadow-lg">
           <CardHeader>
             <CardTitle className="text-2xl text-primary">{isVet ? "Practice Tools" : "Get Started"}</CardTitle>
             <CardDescription>
               {isVet ? "Key features to support your veterinary services." : "Navigate through the app to manage your pet's health, discover breeds, and find helpful first aid tips."}
             </CardDescription>
           </CardHeader>
-          <CardContent className="flex flex-col md:flex-row items-center gap-6">
+          <CardContent className="flex flex-col md:flex-row items-center gap-6 p-6">
             <Image 
               src="https://placehold.co/600x400.png" 
               alt={heroImageAlt}
               width={300} 
               height={200} 
-              className="rounded-lg shadow-md"
+              className="rounded-lg shadow-md aspect-video object-cover"
               data-ai-hint={heroImageHint}
             />
-            <div>
+            <div className="flex-1">
               <p className="mb-4 text-foreground/80">
                 {heroParagraph}
               </p>
@@ -93,7 +93,7 @@ export default function DashboardPage() {
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {quickLinks.map((link) => (
             <Link key={link.title} href={link.href} passHref>
-              <Card className="h-full transform transition-all hover:scale-105 hover:shadow-lg">
+              <Card className="h-full transform transition-all hover:scale-[1.02] hover:shadow-xl shadow-lg">
                 <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                   <CardTitle className="text-lg font-medium">{link.title}</CardTitle>
                   <link.icon className="h-6 w-6 text-accent" />

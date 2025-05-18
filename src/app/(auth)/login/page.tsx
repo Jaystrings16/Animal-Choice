@@ -31,7 +31,6 @@ export default function LoginPage() {
       if (userProfile?.role) {
         router.push('/dashboard');
       } else {
-        // User is authenticated but has no role, show role selection
         setShowRoleSelection(true);
       }
     }
@@ -42,9 +41,7 @@ export default function LoginPage() {
     const provider = new GoogleAuthProvider();
     try {
       const result = await signInWithPopup(auth, provider);
-      const firebaseUser = result.user;
-      // User signed in, AuthProvider will handle fetching/creating profile.
-      // useEffect will then check for role.
+      // AuthProvider useEffect will handle profile fetching/creation and role check.
     } catch (error: any) {
       console.error("Google Sign-In Error:", error);
       toast({
@@ -73,8 +70,8 @@ export default function LoginPage() {
         role: selectedRole,
       };
       await setDoc(userDocRef, { ...updatedProfile, createdAt: serverTimestamp(), updatedAt: serverTimestamp() }, { merge: true });
-      setUserProfileState(updatedProfile); // Update context state
-      toast({ title: "Role Selected!", description: `Welcome, ${selectedRole}!`});
+      setUserProfileState(updatedProfile); 
+      toast({ title: "Role Selected!", description: `Welcome, ${selectedRole}! Redirecting to dashboard...`});
       router.push('/dashboard');
     } catch (error: any) {
       console.error("Role Submission Error:", error);
@@ -90,23 +87,23 @@ export default function LoginPage() {
 
   if (authLoading || (!user && isLoading)) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center bg-gradient-to-br from-primary/20 via-background to-secondary/20 p-4">
+      <div className="flex min-h-screen flex-col items-center justify-center bg-gradient-to-br from-primary/10 via-background to-secondary/10 p-4">
         <Loader2 className="h-16 w-16 animate-spin text-primary mb-4" />
-        <p className="text-xl text-foreground/80">Loading your experience...</p>
+        <p className="text-xl text-foreground/80">Loading Pawsitive Steps...</p>
       </div>
     );
   }
   
   if (user && showRoleSelection) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center bg-gradient-to-br from-primary/20 via-background to-secondary/20 p-4">
+      <div className="flex min-h-screen flex-col items-center justify-center bg-gradient-to-br from-primary/10 via-background to-secondary/10 p-4">
         <Card className="w-full max-w-md shadow-2xl">
-          <CardHeader className="items-center text-center">
+          <CardHeader className="items-center text-center p-6">
             <AppLogo />
-            <CardTitle className="text-2xl pt-2">Select Your Role</CardTitle>
+            <CardTitle className="text-2xl pt-4">Select Your Role</CardTitle>
             <CardDescription>Help us personalize your Pawsitive Steps experience.</CardDescription>
           </CardHeader>
-          <CardContent className="space-y-6">
+          <CardContent className="space-y-6 p-6">
             <div>
               <Label htmlFor="role-select" className="text-base font-medium">I am a...</Label>
               <Select value={selectedRole} onValueChange={(value: 'Pet Owner' | 'Vet') => setSelectedRole(value)}>
@@ -114,12 +111,12 @@ export default function LoginPage() {
                   <SelectValue placeholder="Choose your role..." />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="Pet Owner" className="text-lg py-2">
+                  <SelectItem value="Pet Owner" className="text-lg py-3">
                     <div className="flex items-center gap-2">
                       <PawPrint className="h-5 w-5 text-primary" /> Pet Owner
                     </div>
                   </SelectItem>
-                  <SelectItem value="Vet" className="text-lg py-2">
+                  <SelectItem value="Vet" className="text-lg py-3">
                      <div className="flex items-center gap-2">
                       <ShieldCheck className="h-5 w-5 text-secondary" /> Veterinarian
                     </div>
@@ -130,7 +127,7 @@ export default function LoginPage() {
             <Button 
               onClick={handleRoleSubmit} 
               disabled={!selectedRole || isSubmittingRole} 
-              className="w-full h-12 text-lg bg-primary hover:bg-primary/90"
+              className="w-full h-12 text-lg bg-primary hover:bg-primary/90 text-primary-foreground"
             >
               {isSubmittingRole ? (
                 <Loader2 className="mr-2 h-5 w-5 animate-spin" />
@@ -140,8 +137,8 @@ export default function LoginPage() {
               Confirm Role & Continue
             </Button>
           </CardContent>
-           <CardFooter className="text-center block">
-            <p className="text-xs text-muted-foreground">You can change this later in your profile settings.</p>
+           <CardFooter className="text-center block p-6 pt-2">
+            <p className="text-xs text-muted-foreground">This helps us tailor your experience. You can update your details later if needed.</p>
           </CardFooter>
         </Card>
       </div>
@@ -150,33 +147,33 @@ export default function LoginPage() {
 
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-gradient-to-br from-primary/20 via-background to-secondary/20 p-4">
+    <div className="flex min-h-screen flex-col items-center justify-center bg-gradient-to-br from-primary/10 via-background to-secondary/10 p-4">
       <Card className="w-full max-w-md shadow-2xl">
-        <CardHeader className="items-center text-center">
+        <CardHeader className="items-center text-center p-6">
           <AppLogo />
-          <CardTitle className="text-3xl font-bold pt-4">Welcome Back!</CardTitle>
-          <CardDescription>Sign in to manage your pet's health and well-being.</CardDescription>
+          <CardTitle className="text-3xl font-bold pt-6">Welcome to Pawsitive Steps!</CardTitle>
+          <CardDescription className="text-md">Sign in to manage your pet's health and well-being.</CardDescription>
         </CardHeader>
-        <CardContent>
+        <CardContent className="p-6">
           <Button 
             onClick={handleGoogleSignIn} 
             disabled={isLoading}
             variant="outline" 
-            className="w-full h-12 text-lg border-primary/50 hover:bg-primary/10"
+            className="w-full h-12 text-lg border-primary/50 hover:bg-primary/10 flex items-center justify-center gap-3"
           >
             {isLoading ? (
-              <Loader2 className="mr-2 h-5 w-5 animate-spin" />
+              <Loader2 className="h-5 w-5 animate-spin" />
             ) : (
-              <svg className="mr-2 h-5 w-5" aria-hidden="true" focusable="false" data-prefix="fab" data-icon="google" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 488 512">
+              <svg className="h-5 w-5" aria-hidden="true" focusable="false" data-prefix="fab" data-icon="google" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 488 512">
                 <path fill="currentColor" d="M488 261.8C488 403.3 381.5 512 244 512 110.3 512 0 401.8 0 265.2 0 128.5 110.3 18.7 244 18.7c70.2 0 129.1 27.8 173.6 71.3l-66.2 62.6c-20.9-19.9-50.2-32.2-87.4-32.2-70.1 0-127.4 57.3-127.4 127.4s57.3 127.4 127.4 127.4c81.5 0 114.9-52.3 120.4-78.9H244v-80.8h236.2c2.6 13.1 4.2 27.4 4.2 42.2z"></path>
               </svg>
             )}
             Sign in with Google
           </Button>
         </CardContent>
-        <CardFooter className="text-center block">
+        <CardFooter className="text-center block p-6 pt-2">
           <p className="text-xs text-muted-foreground">
-            By signing in, you agree to our Terms of Service and Privacy Policy.
+            By signing in, you agree to our Terms of Service and Privacy Policy (placeholders).
           </p>
         </CardFooter>
       </Card>

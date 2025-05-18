@@ -23,7 +23,7 @@ export default function FirstAidPage() {
 
   const categories = useMemo(() => {
     const allCategories = new Set(tips.map(tip => tip.category));
-    return ['All', ...Array.from(allCategories)];
+    return ['All', ...Array.from(allCategories).sort()];
   }, [tips]);
 
   const filteredTips = useMemo(() => {
@@ -41,7 +41,7 @@ export default function FirstAidPage() {
     <div className="container mx-auto">
       <PageHeader title="First Aid Emergency Tips" description="Quick guidance for common pet emergencies." />
       
-      <Card className="mb-6 p-4 bg-secondary/30 border-secondary/50">
+      <Card className="mb-6 p-4 bg-secondary/20 border-secondary/40 shadow-sm">
         <CardHeader className="p-2">
             <CardTitle className="flex items-center text-secondary-foreground/80"><LifeBuoy className="mr-2 h-5 w-5"/>Important Disclaimer</CardTitle>
         </CardHeader>
@@ -65,7 +65,7 @@ export default function FirstAidPage() {
           />
         </div>
         <Select value={selectedCategory} onValueChange={setSelectedCategory}>
-          <SelectTrigger className="w-full md:w-[200px]">
+          <SelectTrigger className="w-full md:w-[220px]">
             <SelectValue placeholder="Filter by category" />
           </SelectTrigger>
           <SelectContent>
@@ -85,9 +85,17 @@ export default function FirstAidPage() {
           ))}
         </div>
       ) : (
-        <div className="text-center py-12">
-          <p className="text-xl text-muted-foreground">No first aid tips found matching your criteria.</p>
-        </div>
+         <Card className="text-center py-12 shadow-lg">
+          <CardHeader>
+            <Search className="mx-auto h-16 w-16 text-muted-foreground/70" />
+            <CardTitle className="mt-4 text-2xl font-semibold">No Tips Found</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <CardDescription className="text-lg">
+              No first aid tips match your current search or filter criteria. Try adjusting your search.
+            </CardDescription>
+          </CardContent>
+        </Card>
       )}
     </div>
   );
