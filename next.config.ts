@@ -8,7 +8,7 @@ const nextConfig: NextConfig = {
   eslint: {
     ignoreDuringBuilds: true,
   },
-  images: {
+ images: {
     remotePatterns: [
       {
         protocol: 'https',
@@ -16,6 +16,32 @@ const nextConfig: NextConfig = {
         port: '',
         pathname: '/**',
       },
+      {
+        protocol: 'https',
+        hostname: 'images.dog.ceo',
+        port: '',
+        pathname: '/breeds/**',
+      },
+       {
+        protocol: 'https',
+        hostname: 'www.bing.com',
+        pathname: '/th/id/**',
+      },
+        {
+        protocol: 'https',
+        hostname: 'th.bing.com',
+        pathname: '/th/id/**',
+      },
+       {
+        protocol: 'https',
+        hostname: 'th.bing.com',
+        pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'images.unsplash.com',
+        pathname: '/**',
+    },
     ],
   },
 };

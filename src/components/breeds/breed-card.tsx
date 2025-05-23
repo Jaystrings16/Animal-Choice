@@ -24,7 +24,7 @@ export function BreedCard({ breed }: BreedCardProps) {
       </div>
       <CardHeader className="p-4">
         <CardTitle className="text-xl font-semibold text-primary flex items-center gap-2">
-          <Bone className="h-5 w-5"/> {breed.breedName}
+          <Bone className="h-5 w-5"/>{breed.breedName}
         </CardTitle>
       </CardHeader>
       <CardContent className="p-4 pt-0 flex-grow">

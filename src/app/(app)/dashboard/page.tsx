@@ -45,7 +45,9 @@ export default function DashboardPage() {
   const heroButtonText = isVet ? "View Patient List" : "Add Your First Pet";
   const heroButtonLink = isVet ? "/patients" : "/pets";
   const HeroButtonIcon = isVet ? Users : PawPrint;
-  const heroImageSrc = isVet ? "https://placehold.co/600x338.png" : "https://placehold.co/600x338.png";
+  const heroImageSrc = isVet 
+  ? "https://www.bing.com/th/id/OIP.iaZ5nCoDGD0QDDKGpI2NFAHaE8?w=174&h=185&c=8&rs=1&qlt=90&o=6&dpr=1.7&pid=3.1&rm=2" 
+  : "https://www.bing.com/th/id/OIP.5LULAl7RYp_5po-t0emcqQHaE8?w=150&h=100&c=8&rs=1&qlt=90&o=6&dpr=1.7&pid=3.1&rm=2";
   const heroImageHint = isVet ? "veterinarian clinic" : "pet owner happy";
   const heroImageAlt = isVet ? "Veterinarian with a pet" : "Happy pet and owner";
   const heroParagraph = isVet 

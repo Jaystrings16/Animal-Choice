@@ -20,7 +20,7 @@ export const mockDogBreeds: DogBreed[] = [
     id: 'breed1', 
     breedName: 'Labrador Retriever', 
     description: 'Friendly, outgoing, and high-spirited companions who have more than enough affection to go around for a family looking for a medium-to-large dog.',
-    imageUrl: 'https://placehold.co/400x300.png',
+    imageUrl: 'https:\/\/images.dog.ceo\/breeds\/labrador\/n02099712_6775.jpg',
     temperament: 'Friendly, Active, Outgoing',
     size: 'Large',
     lifespan: '10-12 years'
@@ -29,7 +29,7 @@ export const mockDogBreeds: DogBreed[] = [
     id: 'breed2', 
     breedName: 'German Shepherd', 
     description: 'Generally considered dogkind\'s finest all-purpose worker, the German Shepherd Dog is a large, agile, muscular dog of noble character and high intelligence.',
-    imageUrl: 'https://placehold.co/400x300.png',
+    imageUrl: 'https://images.dog.ceo/breeds/germanshepherd/n02106662_320.jpg',
     temperament: 'Confident, Courageous, Smart',
     size: 'Large',
     lifespan: '9-13 years'
@@ -38,7 +38,7 @@ export const mockDogBreeds: DogBreed[] = [
     id: 'breed3', 
     breedName: 'Golden Retriever', 
     description: 'The Golden Retriever is a sturdy, muscular dog of medium size, famous for the dense, lustrous coat of gold that gives the breed its name.',
-    imageUrl: 'https://placehold.co/400x300.png',
+    imageUrl: 'https://images.dog.ceo/breeds/retriever-golden/PXL_20220624_150113115.MP_2.jpg',
     temperament: 'Intelligent, Friendly, Devoted',
     size: 'Large',
     lifespan: '10-12 years'
@@ -47,7 +47,7 @@ export const mockDogBreeds: DogBreed[] = [
     id: 'breed4', 
     breedName: 'Beagle', 
     description: 'Beagles are merry and fun loving, but also inquisitive, determined, and focused on food.',
-    imageUrl: 'https://placehold.co/400x300.png',
+    imageUrl: 'https://images.dog.ceo/breeds/beagle/n02088364_16695.jpg',
     temperament: 'Friendly, Curious, Merry',
     size: 'Medium',
     lifespan: '12-15 years'
@@ -56,7 +56,7 @@ export const mockDogBreeds: DogBreed[] = [
     id: 'breed5', 
     breedName: 'Poodle (Standard)', 
     description: 'Poodles are exceptionally smart, active and excel in obedience training. The Standard Poodle is the oldest of the three Poodle varieties.',
-    imageUrl: 'https://placehold.co/400x300.png',
+    imageUrl: 'https://images.dog.ceo/breeds/poodle-standard/n02113799_2932.jpg',
     temperament: 'Active, Proud, Very Smart',
     size: 'Large',
     lifespan: '10-18 years'
@@ -65,7 +65,7 @@ export const mockDogBreeds: DogBreed[] = [
     id: 'breed6',
     breedName: 'Bulldog',
     description: 'Kind but courageous, friendly but dignified, the Bulldog is a thick-set, low-slung, well-muscled bruiser whose "sourmug" face is the universal symbol of courage and tenacity.',
-    imageUrl: 'https://placehold.co/400x300.png',
+    imageUrl: 'https://images.dog.ceo/breeds/bulldog-english/jager-2.jpg',
     temperament: 'Friendly, Courageous, Calm',
     size: 'Medium',
     lifespan: '8-10 years'  
@@ -74,7 +74,7 @@ export const mockDogBreeds: DogBreed[] = [
     id: 'breed7',
     breedName: 'Siberian Husky',
     description: 'Siberian Huskies are compact, thickly coated, working sled dogs of medium size and great endurance. They are friendly, fastidious, and dignified.',
-    imageUrl: 'https://placehold.co/400x300.png',
+    imageUrl: 'https://images.dog.ceo/breeds/husky/n02110185_698.jpg',
     temperament: 'Loyal, Mischievous, Outgoing',
     size: 'Medium',
     lifespan: '12-14 years'
@@ -93,7 +93,7 @@ export const mockFirstAidTips: FirstAidTip[] = [
       'For larger dogs, perform the Heimlich maneuver: With the dog standing or lying on their side, place your fist just behind their ribs. Give several sharp thrusts inward and upward.',
       'Even if you successfully dislodge the object, take your pet to the vet immediately for an examination, as there could be internal damage or remaining fragments.'
     ],
-    imageUrl: 'https://placehold.co/400x250.png',
+    imageUrl: 'https://www.bing.com/th/id/OIP.dZLyuiSWqW4ry1T58z9WmwHaDt?w=273&h=211&c=8&rs=1&qlt=90&o=6&dpr=1.7&pid=3.1&rm=2',
   },
   {
     id: 'tip2',
@@ -106,7 +106,7 @@ export const mockFirstAidTips: FirstAidTip[] = [
       'If possible, elevate the injured area above the level of the heart to help reduce blood flow.',
       'If bleeding is severe, spurting, or doesn\'t stop after 10-15 minutes of pressure, seek veterinary attention immediately. Do not use tourniquets unless specifically instructed by a vet in a life-threatening situation.'
     ],
-    imageUrl: 'https://placehold.co/400x250.png',
+    imageUrl: 'https://www.bing.com/th/id/OIP.HZKwXqVx4i9HV-5y1oMXDgHaEK?w=263&h=211&c=8&rs=1&qlt=90&o=6&dpr=1.7&pid=3.1&rm=2',
   },
   {
     id: 'tip3',
@@ -119,7 +119,7 @@ export const mockFirstAidTips: FirstAidTip[] = [
       'Do NOT induce vomiting unless specifically instructed by a veterinary professional. Some substances can cause more harm if vomited.',
       'Follow the veterinarian\'s or poison control\'s instructions precisely. Be prepared to take your pet to the vet immediately.'
     ],
-    imageUrl: 'https://placehold.co/400x250.png',
+    imageUrl: 'https://www.bing.com/th/id/OIP.jFy1YeewR2m2O-JsBcjSGgHaEl?w=202&h=200&c=8&rs=1&qlt=90&o=6&dpr=1.7&pid=3.1&rm=2',
   },
   {
     id: 'tip4',
@@ -132,7 +132,7 @@ export const mockFirstAidTips: FirstAidTip[] = [
       'Cover the burn loosely with a sterile, non-stick dressing if available, or a clean, dry cloth.',
       'Consult your veterinarian, even for minor burns, as they can become infected or may be more severe than they appear. Pain relief may also be needed.'
     ],
-    imageUrl: 'https://placehold.co/400x250.png',
+    imageUrl: 'https://th.bing.com/th/id/OIP.IGhkbfppNextWNCBbCGjsAHaJ4?w=162&h=216&c=7&r=0&o=7&cb=iwp2&dpr=1.7&pid=1.7&rm=3',
   },
    {
     id: 'tip5',
@@ -146,7 +146,7 @@ export const mockFirstAidTips: FirstAidTip[] = [
       'Apply cool (not ice-cold) water to their body, focusing on the groin, armpits, neck, and paws. You can use wet towels. Avoid covering them completely with a wet towel as it can trap heat.',
       'Transport your pet to a veterinarian IMMEDIATELY, even if they seem to recover. Internal damage can occur.',
     ],
-    imageUrl: 'https://placehold.co/400x250.png',
+    imageUrl: 'https://th.bing.com/th?&id=OVP.gyTJKGlr5Wo_-pvJ78SOGQHgFo&w=321&h=180&c=7&pid=2.1&rs=1',
   }
 ];
 
