@@ -202,7 +202,7 @@ export default function PetsPage() {
         <Button variant="outline" onClick={() => setSelectedPet(null)} className="mb-6">
           <ChevronLeft className="mr-2 h-4 w-4" /> Back to All Pets
         </Button>
-        <PageHeader title={selectedPet.name} description={`${selectedPet.type} - ${selectedPet.age} years old`} />
+        <PageHeader title={selectedPet.name} description={`${selectedPet.type} - ${selectedPet.age} months old`} />
 
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
           <div className="lg:col-span-2 space-y-6">

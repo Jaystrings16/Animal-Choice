@@ -10,11 +10,10 @@
 
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
-
 const DiagnosePetSymptomsInputSchema = z.object({
   symptoms: z.string().min(10).describe("A detailed description of the pet's symptoms (min 10 characters)."),
   petType: z.enum(['Dog', 'Cat', 'Other']).describe("The type of pet (e.g., Dog, Cat)."),
-  petAge: z.number().min(0).describe('The age of the pet in years.'),
+  petAge: z.number().min(0).describe('The age of the pet in months.'),
   // Optional: petBreed: z.string().optional().describe("The breed of the pet, if known and relevant.")
 });
 export type DiagnosePetSymptomsInput = z.infer<typeof DiagnosePetSymptomsInputSchema>;
@@ -40,7 +39,7 @@ const prompt = ai.definePrompt({
 
 Given the following pet information and symptoms, provide a structured response:
 Pet Type: {{{petType}}}
-Pet Age: {{{petAge}}} years
+Pet Age: {{{petAge}}} months
 Symptoms: {{{symptoms}}}
 
 Analyze the symptoms and provide:

@@ -137,6 +137,7 @@ export function AddPetForm({ onPetAdded }: AddPetFormProps) {
                     <SelectContent>
                       <SelectItem value="Dog">Dog</SelectItem>
                       <SelectItem value="Cat">Cat</SelectItem>
+                      <SelectItem value="cow">cow</SelectItem>
                       <SelectItem value="Other">Other</SelectItem>
                     </SelectContent>
                   </Select>
@@ -149,9 +150,9 @@ export function AddPetForm({ onPetAdded }: AddPetFormProps) {
               name="age"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Age (years)</FormLabel>
+                  <FormLabel>Age (months)</FormLabel>
                   <FormControl>
-                    <Input type="number" placeholder="e.g. 3" {...field} />
+                    <Input type="number" placeholder="e.g. 18" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>

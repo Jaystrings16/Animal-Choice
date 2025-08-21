@@ -1,8 +1,9 @@
+"use client";
 
 import { PawPrint } from 'lucide-react';
-import type { SVGProps } from 'react';
+import type { HTMLAttributes } from 'react';
 
-interface AppLogoProps extends SVGProps<SVGSVGElement> {
+interface AppLogoProps extends HTMLAttributes<HTMLDivElement> {
   iconOnly?: boolean;
 }
 

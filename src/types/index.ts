@@ -5,8 +5,8 @@ export interface UserProfile {
   displayName: string | null;
   photoURL: string | null;
   role?: 'Pet Owner' | 'Vet'; // Role can be optional until set
-  createdAt?: firebase.firestore.Timestamp; // Added for consistency
-  updatedAt?: firebase.firestore.Timestamp; // Added for consistency
+  createdAt?: Date; // Use JS Date object in app state
+  updatedAt?: Date; // Use JS Date object in app state
 }
 
 export interface Pet {
@@ -14,10 +14,10 @@ export interface Pet {
   userId: string; // Links to UserProfile.uid
   name: string;
   type: 'Dog' | 'Cat' | 'Other';
-  age: number;
+  age: number; // Age in months
   imageUrl?: string;
-  createdAt?: firebase.firestore.Timestamp;
-  updatedAt?: firebase.firestore.Timestamp;
+  createdAt?: Date; // Use JS Date object in app state
+  updatedAt?: Date; // Use JS Date object in app state
 }
 
 export interface HealthRecord {
@@ -25,10 +25,10 @@ export interface HealthRecord {
   petId: string; // Links to Pet.id
   userId: string; // Links to UserProfile.uid, for easier querying/rules
   treatment: string;
-  date: string; // ISO date string
+  date: string; // ISO date string is fine for this
   notes?: string;
-  createdAt?: firebase.firestore.Timestamp;
-  updatedAt?: firebase.firestore.Timestamp; // Added for consistency
+  createdAt?: Date; // Use JS Date object in app state
+  updatedAt?: Date; // Use JS Date object in app state
 }
 
 export interface DogBreed {
@@ -57,25 +57,9 @@ export interface AppointmentReminder {
   petId?: string; // Optional: ID of the specific pet
   petName?: string; // Optional: Name of the specific pet
   reminderTitle: string;
-  reminderDate: string; // ISO date string
+  reminderDate: string; // ISO date string is fine for this
   notes?: string;
   status: 'pending' | 'sent' | 'acknowledged' | 'completed' | 'cancelled'; // Status of the reminder
-  createdAt: firebase.firestore.Timestamp;
-  updatedAt: firebase.firestore.Timestamp;
+  createdAt?: Date; // Use JS Date object in app state
+  updatedAt?: Date; // Use JS Date object in app state
 }
-
-
-// This is needed for firebase.firestore.Timestamp type
-// It's better to import 'firebase/firestore' but for simplicity here,
-// we'll declare a namespace if not using direct imports in all files.
-declare global {
-  namespace firebase {
-    namespace firestore {
-      interface Timestamp {
-        toDate(): Date;
-        // Add other methods if needed
-      }
-    }
-  }
-}
-

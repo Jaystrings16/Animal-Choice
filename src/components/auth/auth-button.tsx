@@ -8,8 +8,7 @@ import { useAuth } from '@/contexts/auth-context';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
-import { UserCircle, Settings, LogOut, Loader2, ShieldCheck, PawPrint } from 'lucide-react'; // Added ShieldCheck
-
+import { UserCircle, Settings, LogOut, Loader2, ShieldCheck, PawPrint, Key } from 'lucide-react'; 
 export function AuthButton() {
   const { user, userProfile, loading } = useAuth();
   const router = useRouter();
@@ -82,6 +81,10 @@ export function AuthButton() {
         <DropdownMenuItem onClick={() => router.push('/settings')}> {/* Placeholder for settings page */}
           <Settings className="mr-2 h-4 w-4" />
           <span>Settings</span>
+        </DropdownMenuItem>
+        <DropdownMenuItem onClick={() => router.push('/login')}>
+       < Key className="mr-2 h-4 w-4" />
+          <span>Switch Role</span>
         </DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem onClick={handleSignOut}>

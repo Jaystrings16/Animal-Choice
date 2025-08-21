@@ -31,7 +31,7 @@ export function PetCard({ pet, onSelectPet, onEditPet, onDeletePet }: PetCardPro
         <CardTitle className="text-xl font-semibold text-primary">{pet.name}</CardTitle>
         <CardDescription className="flex items-center gap-1 text-sm text-muted-foreground">
           <PawPrint className="h-4 w-4" />
-          {pet.type} - {pet.age} years old
+          {pet.type} - {pet.age} months old
         </CardDescription>
       </CardContent>
       <CardFooter className="flex justify-between p-4 pt-0">

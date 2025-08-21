@@ -22,7 +22,7 @@ import { useToast } from '@/hooks/use-toast';
 const symptomFormSchema = z.object({
   symptoms: z.string().min(10, "Please describe symptoms in at least 10 characters.").max(1000, "Symptoms description is too long (max 1000 characters)."),
   petType: z.enum(['Dog', 'Cat', 'Other'], { required_error: "Pet type is required." }),
-  petAge: z.coerce.number().min(0, "Age must be a positive number.").int("Age must be a whole number.").max(30, "Age seems unusually high."),
+  petAge: z.coerce.number().min(0, "Age must be a positive number.").int("Age must be a whole number."),
 });
 
 type SymptomFormValues = z.infer<typeof symptomFormSchema>;
@@ -112,9 +112,9 @@ export default function SymptomDiagnosisPage() {
                   name="petAge"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Pet Age (years)</FormLabel>
+                      <FormLabel>Pet Age (months)</FormLabel>
                       <FormControl>
-                        <Input type="number" placeholder="e.g. 5" {...field} />
+                        <Input type="number" placeholder="e.g. 18" {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>

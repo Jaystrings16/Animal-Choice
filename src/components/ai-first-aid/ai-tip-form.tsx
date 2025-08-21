@@ -42,7 +42,12 @@ export function AiTipForm({ onSubmit, isLoading }: AiTipFormProps) {
   });
 
   const handleFormSubmit = async (values: AiTipFormValues) => {
-    await onSubmit(values);
+    // The AI flow expects age in years, so we convert from months.
+    const dataForAI: PersonalizedFirstAidTipInput = {
+      ...values,
+      age: Math.round(values.age / 12),
+    };
+    await onSubmit(dataForAI);
     // form.reset(); // Optionally reset form after submission
   };
 
@@ -67,9 +72,9 @@ export function AiTipForm({ onSubmit, isLoading }: AiTipFormProps) {
           name="age"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Pet Age (years)</FormLabel>
+              <FormLabel>Pet Age (months)</FormLabel>
               <FormControl>
-                <Input type="number" placeholder="e.g. 5" {...field} />
+                <Input type="number" placeholder="e.g. 18" {...field} />
               </FormControl>
               <FormMessage />
             </FormItem>

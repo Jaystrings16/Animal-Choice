@@ -1,9 +1,9 @@
 
 "use client";
 
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { GoogleAuthProvider, signInWithPopup, User as FirebaseUser } from 'firebase/auth';
+import { GoogleAuthProvider, signInWithPopup } from 'firebase/auth';
 import { doc, getDoc, setDoc, serverTimestamp } from 'firebase/firestore';
 import { auth, db } from '@/lib/firebase/config';
 import { useAuth } from '@/contexts/auth-context';
@@ -17,31 +17,20 @@ import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
 
 export default function LoginPage() {
-  const { user, userProfile, setUserProfileState, loading: authLoading } = useAuth();
+  const { user, setUserProfileState, loading: authLoading } = useAuth();
   const router = useRouter();
   const { toast } = useToast();
-  const [showRoleSelection, setShowRoleSelection] = useState(false);
   const [selectedRole, setSelectedRole] = useState<'Pet Owner' | 'Vet' | ''>('');
   const [isSubmittingRole, setIsSubmittingRole] = useState(false);
-  const [isLoading, setIsLoading] = useState(false);
-
-
-  useEffect(() => {
-    if (!authLoading && user) {
-      if (userProfile?.role) {
-        router.push('/dashboard');
-      } else {
-        setShowRoleSelection(true);
-      }
-    }
-  }, [user, userProfile, authLoading, router]);
+  const [isSigningIn, setIsSigningIn] = useState(false);
 
   const handleGoogleSignIn = async () => {
-    setIsLoading(true);
+    setIsSigningIn(true);
     const provider = new GoogleAuthProvider();
     try {
-      const result = await signInWithPopup(auth, provider);
-      // AuthProvider useEffect will handle profile fetching/creation and role check.
+      await signInWithPopup(auth, provider);
+      // The onAuthStateChanged listener in auth-context will handle the user object.
+      // The component will re-render to show the role selection.
     } catch (error: any) {
       console.error("Google Sign-In Error:", error);
       toast({
@@ -50,7 +39,7 @@ export default function LoginPage() {
         variant: "destructive",
       });
     } finally {
-      setIsLoading(false);
+      setIsSigningIn(false);
     }
   };
 
@@ -62,17 +51,41 @@ export default function LoginPage() {
     setIsSubmittingRole(true);
     try {
       const userDocRef = doc(db, 'users', user.uid);
-      const updatedProfile: UserProfile = {
+      const docSnap = await getDoc(userDocRef);
+      
+      const profileForDb: Partial<UserProfile> = {
+        role: selectedRole,
+        updatedAt: serverTimestamp() as any, //firestore server timestamp
+      };
+
+      if (!docSnap.exists()) {
+        profileForDb.uid = user.uid;
+        profileForDb.email = user.email;
+        profileForDb.displayName = user.displayName;
+        profileForDb.photoURL = user.photoURL;
+        profileForDb.createdAt = serverTimestamp() as any;
+      }
+      
+      await setDoc(userDocRef, profileForDb, { merge: true });
+
+      // Create a clean profile object for the local state with JS Dates.
+      const existingData = docSnap.exists() ? docSnap.data() : {};
+      const profileForState: UserProfile = {
         uid: user.uid,
         email: user.email,
         displayName: user.displayName,
         photoURL: user.photoURL,
         role: selectedRole,
+        createdAt: (existingData.createdAt as any)?.toDate() || new Date(),
+        updatedAt: new Date(),
       };
-      await setDoc(userDocRef, { ...updatedProfile, createdAt: serverTimestamp(), updatedAt: serverTimestamp() }, { merge: true });
-      setUserProfileState(updatedProfile); 
-      toast({ title: "Role Selected!", description: `Welcome, ${selectedRole}! Redirecting to dashboard...`});
+      
+      setUserProfileState(profileForState);
+
+      toast({ title: "Role Selected!", description: `Welcome, ${selectedRole}! Redirecting...`});
+      
       router.push('/dashboard');
+
     } catch (error: any) {
       console.error("Role Submission Error:", error);
       toast({
@@ -84,8 +97,9 @@ export default function LoginPage() {
       setIsSubmittingRole(false);
     }
   };
+// while checking ayth state, show a generic loader
 
-  if (authLoading || (!user && isLoading)) {
+  if (authLoading) {
     return (
       <div className="flex min-h-screen flex-col items-center justify-center bg-gradient-to-br from-primary/10 via-background to-secondary/10 p-4">
         <Loader2 className="h-16 w-16 animate-spin text-primary mb-4" />
@@ -93,15 +107,19 @@ export default function LoginPage() {
       </div>
     );
   }
-  
-  if (user && showRoleSelection) {
+
+  // If a user is logged in, ALWAYS show the role selection screen on this page.
+  // This is the key to 'Switch role working'
+  if (user) {
     return (
       <div className="flex min-h-screen flex-col items-center justify-center bg-gradient-to-br from-primary/10 via-background to-secondary/10 p-4">
         <Card className="w-full max-w-md shadow-2xl">
           <CardHeader className="items-center text-center p-6">
             <AppLogo />
             <CardTitle className="text-2xl pt-4">Select Your Role</CardTitle>
-            <CardDescription>Help us personalize your Pawsitive Steps experience.</CardDescription>
+            <CardDescription>
+              Welcome {user.displayName || 'User'}! Please confirm your role to continue.
+            </CardDescription>
           </CardHeader>
           <CardContent className="space-y-6 p-6">
             <div>
@@ -138,14 +156,14 @@ export default function LoginPage() {
             </Button>
           </CardContent>
            <CardFooter className="text-center block p-6 pt-2">
-            <p className="text-xs text-muted-foreground">This helps us tailor your experience. You can update your details later if needed.</p>
+            <p className="text-xs text-muted-foreground">This updates your role for this session and future logins.</p>
           </CardFooter>
         </Card>
       </div>
     );
   }
-
-
+  
+  // If no user is logged in, show the standard sign-in prompt.
   return (
     <div className="flex min-h-screen flex-col items-center justify-center bg-gradient-to-br from-primary/10 via-background to-secondary/10 p-4">
       <Card className="w-full max-w-md shadow-2xl">
@@ -157,11 +175,11 @@ export default function LoginPage() {
         <CardContent className="p-6">
           <Button 
             onClick={handleGoogleSignIn} 
-            disabled={isLoading}
+            disabled={isSigningIn}
             variant="outline" 
             className="w-full h-12 text-lg border-primary/50 hover:bg-primary/10 flex items-center justify-center gap-3"
           >
-            {isLoading ? (
+            {isSigningIn ? (
               <Loader2 className="h-5 w-5 animate-spin" />
             ) : (
               <svg className="h-5 w-5" aria-hidden="true" focusable="false" data-prefix="fab" data-icon="google" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 488 512">
